@@ -1,0 +1,12 @@
+<!-- templates/prediction.html -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Resume Prediction</h1>
+<form method="POST">
+    <textarea name="resume" rows="10" cols="50" placeholder="Paste your resume here..."></textarea><br>
+    <button type="submit">Predict Category</button>
+</form>
+{% if result %}
+    <h2>Predicted Category: {{ result }}</h2>
+{% endif %}
+{% endblock %}

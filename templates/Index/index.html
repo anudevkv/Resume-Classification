@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>ResumeIQ</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <link href="static/assets/css/main.css" rel="stylesheet">
+
+  <!-- Chatbot Styles -->
+  <style>
+    :root {
+      --chatbot-primary: #4a90e2;
+      --chatbot-secondary: #f8f9fa;
+      --chatbot-user-bg: #4a90e2;
+      --chatbot-bot-bg: #f1f3f4;
+      --chatbot-border-radius: 18px;
+      --chatbot-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .chatbot-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 60px 0;
+    }
+
+    .chatbot-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--chatbot-shadow);
+      overflow: hidden;
+      max-height: 600px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .context-banner {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 12px 20px;
+      margin: 0;
+      font-size: 14px;
+      color: #856404;
+    }
+
+    .context-banner i {
+      margin-right: 8px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      background: #fafafa;
+      max-height: 400px;
+      min-height: 300px;
+    }
+
+    .welcome-message {
+      text-align: center;
+      padding: 30px 20px;
+      color: #666;
+    }
+
+    .welcome-message i {
+      font-size: 48px;
+      color: var(--chatbot-primary);
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .welcome-message h4 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      display: flex;
+      margin-bottom: 16px;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message.user {
+      justify-content: flex-end;
+    }
+
+    .message.bot {
+      justify-content: flex-start;
+    }
+
+    .message-content {
+      max-width: 70%;
+      padding: 12px 16px;
+      border-radius: var(--chatbot-border-radius);
+      position: relative;
+      word-wrap: break-word;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .message.user .message-content {
+      background: var(--chatbot-user-bg);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.bot .message-content {
+      background: var(--chatbot-bot-bg);
+      color: #333;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .message-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin: 0 8px;
+      flex-shrink: 0;
+    }
+
+    .message.user .message-avatar {
+      background: var(--chatbot-primary);
+      color: white;
+      order: 2;
+    }
+
+    .message.bot .message-avatar {
+      background: linear-gradient(135deg, var(--chatbot-primary) 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .typing-indicator {
+      display: none;
+      padding: 12px 16px;
+      background: var(--chatbot-bot-bg);
+      border-radius: var(--chatbot-border-radius);
+      border-bottom-left-radius: 4px;
+      width: fit-content;
+    }
+
+    .typing-indicator.active {
+      display: block;
+    }
+
+    .typing-indicator span {
+      height: 8px;
+      width: 8px;
+      background: #999;
+      border-radius: 50%;
+      display: inline-block;
+      margin: 0 2px;
+      animation: bounce 1.4s infinite ease-in-out both;
+    }
+
+    .typing-indicator span:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+
+    .typing-indicator span:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+
+    @keyframes bounce {
+      0%, 80%, 100% {
+        transform: scale(0);
+      }
+      40% {
+        transform: scale(1);
+      }
+    }
+
+    .chat-input-container {
+      padding: 16px 20px;
+      background: white;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .chat-input-wrapper {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 2px solid #e0e0e0;
+      border-radius: 25px;
+      padding: 10px 18px;
+      font-size: 14px;
+      transition: all 0.3s;
+      outline: none;
+    }
+
+    .chat-input:focus {
+      border-color: var(--chatbot-primary);
+      box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+    }
+
+    .send-button {
+      background: linear-gradient(135deg, var(--chatbot-primary) 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .send-button:hover:not(:disabled) {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .send-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .quick-action-btn {
+      background: white;
+      border: 2px solid var(--chatbot-primary);
+      color: var(--chatbot-primary);
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+
+    .quick-action-btn:hover {
+      background: var(--chatbot-primary);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .message-content strong {
+      color: var(--chatbot-primary);
+    }
+
+    .message-content h1, .message-content h2, .message-content h3 {
+      font-size: 1.1em;
+      margin-top: 12px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .message-content ul {
+      margin: 8px 0;
+      padding-left: 16px;
+    }
+
+    .message-content li {
+      margin: 4px 0;
+    }
+
+    @media (max-width: 768px) {
+      .chatbot-container {
+        max-height: 500px;
+      }
+
+      .chat-messages {
+        max-height: 300px;
+        min-height: 250px;
+      }
+
+      .message-content {
+        max-width: 85%;
+        font-size: 13px;
+      }
+
+      .quick-actions {
+        flex-direction: column;
+      }
+
+      .quick-action-btn {
+        width: 100%;
+        margin-bottom: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="#" class="logo d-flex align-items-center me-auto">
+        <h1 class="sitename">ResumeIQ</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Models Used</a></li>
+          <li><a href="/bulk-upload"><i class="bi bi-upload"></i> Bulk Upload</a></li>
+          <li><a href="#chatbot"><i class="bi bi-robot"></i> AI Assistant</a></li>
+          <li><a href="/prediction">Prediction</a></li>
+          <li><a href="/analytics">Analytics</a></li>
+          <li><a href="/history"><i class="bi bi-clock-history"></i> History</a></li>
+          <li><a href="/profile"><i class="bi bi-person-circle"></i> Profile</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="/logout">Log Out</a>
+    
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section id="hero" class="hero section">
+
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center" data-aos="fade-up">
+            <h1>Elegant and intelligent document classification</h1>
+            <p>We use machine learning to analyze and structure resumes with precision.</p>
+              <a href="https://www.youtube.com/watch?v=sr4XYQLd3Vw" class="glightbox btn-watch-video d-flex align-items-center m-0 p-0"><i class="bi bi-play-circle"></i><span>Watch Video</span></a>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="100">
+            <img src="static/assets/img/hero-img.png" class="img-fluid animated" alt="">
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <section id="featured-services" class="featured-services section">
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-item position-relative">
+              <div class="icon"><i class="bi bi-activity icon"></i></div>
+              <h4><a href="" class="stretched-link">Transforming Raw Resumes into Structured, Searchable Data.</a></h4>
+              <p>Simplifying data extraction and analysis with machine learning.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-item position-relative">
+              <div class="icon"><i class="bi bi-bounding-box-circles icon"></i></div>
+              <h4><a href="" class="stretched-link">Accelerating Resume Analysis for Data-Driven Insights.</a></h4>
+              <p>Quickly classify and organize resume information with precision.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-item position-relative">
+              <div class="icon"><i class="bi bi-calendar4-week icon"></i></div>
+              <h4><a href="" class="stretched-link">Automating Resume Understanding Through ML.</a></h4>
+              <p>Save time, reduce errors, and unlock hidden patterns in candidate data.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+        
+    <section id="about" class="about section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <span>About ResumeIQ<br></span>
+        <h2>About</h2>
+        <p>Built with Flask and Scikit-learn for intelligent resume classification.</p>
+      </div>
+
+      <div class="container">
+
+        <div class="row gy-4">
+          <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="100">
+            <img src="static/assets/img/aiagent.svg" class="img-fluid" alt="ResumeIQ Overview">
+          </div>
+          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="200">
+            <h3>Simple. Accurate. Efficient.</h3>
+            <p class="fst-italic">
+              ResumeIQ uses machine learning to analyze and classify resumes into categories, making data extraction fast and organized.
+            </p>
+            <ul>
+              <li><i class="bi bi-check2-all"></i> <span>Processes and categorizes resumes automatically.</span></li>
+              <li><i class="bi bi-check2-all"></i> <span>Built with Flask, Scikit-learn, and Python.</span></li>
+              <li><i class="bi bi-check2-all"></i> <span>Lightweight, accurate, and easy to integrate.</span></li>
+            </ul>
+            <p>
+              A minimal yet powerful solution for resume classification and information organization.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="services" class="services section light-background">
+
+      <div class="container section-title" data-aos="fade-up">
+        <span>Models Used</span>
+        <h2>Models Used</h2>
+        <p>Models used for ResumeIQ.</p>
+      </div>
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-12  col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-activity"></i>
+              </div>
+              <a href="service-details.html" class="stretched-link">
+                <h3>TF-IDF Vectorizer</h3>
+              </a>
+              <p class="fs-6">Term Frequency-Inverse Document Frequency (TF-IDF) is a numerical statistic that is intended to reflect how important a word is to a document in a collection or corpus. It is often used as a weighting factor in searches of information retrieval, text mining, and user modeling.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-12  col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-arrow-up-short"></i>
+              </div>
+              <a href="service-details.html" class="stretched-link">
+                <h3>Random Forest Classifier</h3>
+              </a>
+              <p class="fs-6">Random Forest is a supervised learning algorithm that creates a forest of decision trees and outputs the mean prediction (regression) of the individual trees. Random decision forests correct for decision trees habit of overfitting to their training set.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-12  col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-list"></i>
+              </div>
+              <a href="service-details.html" class="stretched-link">
+                <h3>Label Encoder</h3>
+              </a>
+              <p class="fs-6">Label Encoder is a utility class that can turn label values into a numerical form that can be used by machine learning algorithms. It encodes target labels with a value between 0 and n_classes-1.</p>
+            </div>
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- AI Chatbot Section -->
+    <section id="chatbot" class="chatbot-section section">
+      <div class="container section-title" data-aos="fade-up">
+        <span>AI Career Assistant</span>
+        <h2>AI Career Assistant</h2>
+        <p>Get personalized career guidance, resume tips, and interview preparation.</p>
+      </div>
+
+      <div class="container" data-aos="fade-up">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="chatbot-container">
+              <!-- Context Banner -->
+              {% if current_user.is_authenticated and analyses %}
+              <div class="context-banner">
+                <i class="bi bi-info-circle-fill"></i>
+                <strong>Context Loaded:</strong> I can see your recent resume analysis in {{ analyses[-1].predicted_category }} with an ATS score of {{ "%.1f"|format(analyses[-1].ats_score) if analyses[-1].ats_score else "N/A" }}/100.
+              </div>
+              {% endif %}
+
+              <!-- Chat Messages Area -->
+              <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                  <i class="bi bi-chat-dots"></i>
+                  <h4>Welcome to Your AI Career Assistant!</h4>
+                  <p>Ask me anything about resumes, interviews, career advice, or skill development.</p>
+                  <p><small>Use the quick actions below or type your question.</small></p>
+                </div>
+              </div>
+
+              <!-- Chat Input Area -->
+              <div class="chat-input-container">
+                <div class="quick-actions">
+                  <button class="quick-action-btn" onclick="sendQuickMessage('How can I improve my resume?')">
+                    📝 Resume Tips
+                  </button>
+                  <button class="quick-action-btn" onclick="sendQuickMessage('Help me prepare for an interview')">
+                    🎤 Interview Prep
+                  </button>
+                  <button class="quick-action-btn" onclick="sendQuickMessage('What skills should I learn?')">
+                    🎯 Skill Development
+                  </button>
+                  <button class="quick-action-btn" onclick="sendQuickMessage('How do I optimize my ATS score?')">
+                    📊 ATS Optimization
+                  </button>
+                </div>
+                <div class="chat-input-wrapper">
+                  <input type="text" class="chat-input" id="chatInput" placeholder="Type your message here..." onkeypress="handleKeyPress(event)">
+                  <button class="send-button" id="sendButton" onclick="sendMessage()">
+                    <i class="bi bi-send-fill"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <footer id="footer" class="footer">
+
+    <div class="footer-newsletter">
+      <div class="container">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-6">
+            <h4>Contact Us</h4>
+            <p>Contact us to receive the latest news about our products and services!</p>
+            <form action="forms/newsletter.php" method="post" class="php-email-form">
+              <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+              <div class="loading">Loading</div>
+              <div class="error-message"></div>
+              <div class="sent-message">Your Message request has been sent. Thank you!</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">ResumeIQ</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Kerala</p>
+            <p>India , kerala</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 XXXXXXX</span></p>
+            <p><strong>Email:</strong> <span>XXX@example.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Follow Us</h4>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">ResumeIQ</strong> <span>All Rights Reserved</span></p>
+    </div>
+
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader"></div>
+
+  <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="static/assets/vendor/php-email-form/validate.js"></script>
+  <script src="static/assets/vendor/aos/aos.js"></script>
+  <script src="static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="static/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <script src="static/assets/js/main.js"></script>
+
+  <!-- Chatbot JavaScript -->
+  <script>
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendButton = document.getElementById('sendButton');
+
+    // Auto-focus on input when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load chat history on page load
+      loadChatHistory();
+    });
+
+    // Handle Enter key press
+    function handleKeyPress(event) {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+      }
+    }
+
+    // Send quick message
+    function sendQuickMessage(message) {
+      chatInput.value = message;
+      sendMessage();
+    }
+
+    // Send message to chatbot
+    async function sendMessage() {
+      const message = chatInput.value.trim();
+      if (!message) return;
+
+      // Clear welcome message if present
+      const welcomeMessage = document.querySelector('.welcome-message');
+      if (welcomeMessage) {
+        welcomeMessage.remove();
+      }
+
+      // Display user message
+      addMessage(message, 'user');
+      chatInput.value = '';
+      chatInput.focus();
+
+      // Show typing indicator
+      showTypingIndicator();
+
+      // Disable send button
+      sendButton.disabled = true;
+
+      try {
+        const response = await fetch('/chatbot/message', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ message: message })
+        });
+
+        const data = await response.json();
+
+        // Hide typing indicator
+        hideTypingIndicator();
+
+        if (data.success) {
+          addMessage(data.response, 'bot');
+        } else {
+          addMessage('Sorry, I encountered an error. Please try again.', 'bot');
+        }
+      } catch (error) {
+        hideTypingIndicator();
+        addMessage('Sorry, I encountered a connection error. Please try again.', 'bot');
+        console.error('Error:', error);
+      } finally {
+        sendButton.disabled = false;
+        chatInput.focus();
+      }
+    }
+
+    // Add message to chat
+    function addMessage(text, sender) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${sender}`;
+
+      const avatar = document.createElement('div');
+      avatar.className = 'message-avatar';
+      avatar.innerHTML = sender === 'user' ? '<i class="bi bi-person-fill"></i>' : '<i class="bi bi-robot"></i>';
+
+      const content = document.createElement('div');
+      content.className = 'message-content';
+
+      // Convert markdown-style formatting to HTML
+      let formattedText = text
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+
+      content.innerHTML = formattedText;
+
+      messageDiv.appendChild(avatar);
+      messageDiv.appendChild(content);
+
+      chatMessages.appendChild(messageDiv);
+      scrollToBottom();
+    }
+
+    // Show typing indicator
+    function showTypingIndicator() {
+      const indicator = document.createElement('div');
+      indicator.className = 'message bot';
+      indicator.id = 'typingIndicator';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'message-avatar';
+      avatar.innerHTML = '<i class="bi bi-robot"></i>';
+
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'typing-indicator active';
+      typingDiv.innerHTML = '<span></span><span></span><span></span>';
+
+      indicator.appendChild(avatar);
+      indicator.appendChild(typingDiv);
+      chatMessages.appendChild(indicator);
+      scrollToBottom();
+    }
+
+    // Hide typing indicator
+    function hideTypingIndicator() {
+      const indicator = document.getElementById('typingIndicator');
+      if (indicator) {
+        indicator.remove();
+      }
+    }
+
+    // Scroll to bottom of chat
+    function scrollToBottom() {
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Load chat history
+    async function loadChatHistory() {
+      try {
+        const response = await fetch('/chatbot/history');
+        const data = await response.json();
+
+        if (data.success && data.messages.length > 0) {
+          // Remove welcome message
+          const welcomeMessage = document.querySelector('.welcome-message');
+          if (welcomeMessage) {
+            welcomeMessage.remove();
+          }
+
+          // Add messages from history
+          data.messages.forEach(msg => {
+            addMessage(msg.message, 'user');
+            addMessage(msg.response, 'bot');
+          });
+        }
+      } catch (error) {
+        console.error('Error loading chat history:', error);
+      }
+    }
+
+    // Smooth scroll to chatbot section when nav link is clicked
+    document.querySelector('a[href="#chatbot"]').addEventListener('click', function(e) {
+      e.preventDefault();
+      const chatbotSection = document.getElementById('chatbot');
+      chatbotSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+
+</html>

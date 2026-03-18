@@ -1,0 +1,23 @@
+<!-- templates/analytics.html (updated) -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Analytics</h1>
+<div class="graphs-container">
+    <div class="graph-section">
+        <h2>Category Distribution</h2>
+        <img src="data:image/png;base64,{{ plot_url1 }}" alt="Category Distribution">
+    </div>
+    <div class="graph-section">
+        <h2>Confusion Matrix</h2>
+        <img src="data:image/png;base64,{{ plot_url2 }}" alt="Confusion Matrix">
+    </div>
+    <div class="graph-section">
+        <h2>Resume Length Distribution</h2>
+        <img src="data:image/png;base64,{{ plot_url3 }}" alt="Resume Length Distribution">
+    </div>
+    <div class="graph-section">
+        <h2>Top 5 Categories (Pie Chart)</h2>
+        <img src="data:image/png;base64,{{ plot_url4 }}" alt="Top Categories Pie">
+    </div>
+</div>
+{% endblock %}

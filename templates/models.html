@@ -1,0 +1,13 @@
+<!-- templates/models.html (updated) -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Models Used</h1>
+<div class="model-explanations">
+    {% for model, explanation in explanations.items() %}
+    <div class="model-section">
+        <h2>{{ model }}</h2>
+        <p>{{ explanation }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

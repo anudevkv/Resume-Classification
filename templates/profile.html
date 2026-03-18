@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>User Profile - ResumeIQ</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <link href="static/assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="starter-page-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="/home" class="logo d-flex align-items-center me-auto">
+        <h1 class="sitename">ResumeIQ</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/home#hero">Home</a></li>
+          <li><a href="/home#about">About</a></li>
+          <li><a href="/home#services">Models Used</a></li>
+          <li><a href="/bulk-upload"><i class="bi bi-upload"></i> Bulk Upload</a></li>
+          <li><a href="/home#chatbot"><i class="bi bi-robot"></i> AI Assistant</a></li>
+          <li><a href="/prediction">Prediction</a></li>
+          <li><a href="/analytics">Analytics</a></li>
+          <li><a href="/history"><i class="bi bi-clock-history"></i> History</a></li>
+          <li><a href="/profile" class="active"><i class="bi bi-person-circle"></i> Profile</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="/logout">Log Out</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="page-title" data-aos="fade">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0"><i class="bi bi-person-circle"></i> User Profile</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="/home">Home</a></li>
+            <li class="current">Profile</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <section id="profile-section" class="section">
+      <div class="container" data-aos="fade-up">
+        
+        <div class="row">
+          <!-- Profile Info -->
+          <div class="col-lg-4 mb-4">
+            <div class="card shadow-sm">
+              <div class="card-body text-center">
+                <div class="mb-4">
+                  <i class="bi bi-person-circle" style="font-size: 100px; color: #4e73df;"></i>
+                </div>
+                <h3>{{ user.username }}</h3>
+                <p class="text-muted">{{ user.email }}</p>
+                <span class="badge bg-primary mb-3">{{ user.role.upper() }}</span>
+                <hr>
+                <div class="text-start">
+                  <p><strong>Member Since:</strong><br>
+                    <small>{{ user.created_at.strftime('%B %d, %Y') }}</small>
+                  </p>
+                  {% if user.last_login %}
+                  <p><strong>Last Login:</strong><br>
+                    <small>{{ user.last_login.strftime('%B %d, %Y at %I:%M %p') }}</small>
+                  </p>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Statistics -->
+          <div class="col-lg-8 mb-4">
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Statistics</h5>
+              </div>
+              <div class="card-body">
+                <div class="row text-center">
+                  <div class="col-md-4 mb-3">
+                    <div class="stat-box">
+                      <h2 class="text-primary">{{ total_analyses }}</h2>
+                      <p class="text-muted">Total Analyses</p>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <div class="stat-box">
+                      <h2 class="text-success">{{ "%.1f"|format(avg_ats_score) }}%</h2>
+                      <p class="text-muted">Avg ATS Score</p>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <div class="stat-box">
+                      <h2 class="text-info">{{ categories|length }}</h2>
+                      <p class="text-muted">Categories Used</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Distribution -->
+            {% if categories %}
+            <div class="card shadow-sm">
+              <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Category Distribution</h5>
+              </div>
+              <div class="card-body">
+                {% for category, count in categories.items() %}
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between mb-1">
+                    <span>{{ category }}</span>
+                    <span class="badge bg-primary">{{ count }}</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar bg-success" role="progressbar" 
+                         style="width: {{ (count / total_analyses * 100)|int }}%"
+                         aria-valuenow="{{ (count / total_analyses * 100)|int }}" 
+                         aria-valuemin="0" aria-valuemax="100">
+                      {{ (count / total_analyses * 100)|int }}%
+                    </div>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mt-4">
+          <div class="col-12">
+            <div class="card shadow-sm">
+              <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-lightning"></i> Quick Actions</h5>
+              </div>
+              <div class="card-body">
+                <div class="row text-center">
+                  <div class="col-md-3 mb-3">
+                    <a href="{{ url_for('prediction') }}" class="btn btn-primary btn-lg w-100">
+                      <i class="bi bi-plus-circle"></i><br>
+                      New Analysis
+                    </a>
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <a href="{{ url_for('history') }}" class="btn btn-success btn-lg w-100">
+                      <i class="bi bi-clock-history"></i><br>
+                      View History
+                    </a>
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <a href="{{ url_for('analytics') }}" class="btn btn-info btn-lg w-100">
+                      <i class="bi bi-graph-up"></i><br>
+                      Analytics
+                    </a>
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <a href="{{ url_for('comparison') }}" class="btn btn-warning btn-lg w-100">
+                      <i class="bi bi-arrow-left-right"></i><br>
+                      Compare Models
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">ResumeIQ</strong> <span>All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="static/assets/vendor/aos/aos.js"></script>
+  <script src="static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="static/assets/js/main.js"></script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,88 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
+        "python.terminal.activateEnvironment": true,
+        "python.analysis.typeCheckingMode": "basic",
+        "python.linting.enabled": true,
+        "python.linting.flake8Enabled": true,
+        "python.formatting.provider": "autopep8",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        },
+        "files.associations": {
+            "*.html": "html",
+            "*.jinja": "jinja",
+            "*.jinja2": "jinja"
+        },
+        "files.exclude": {
+            "**/__pycache__": true,
+            "**/*.pyc": true,
+            "**/.Python": true,
+            "**/.pytest_cache": true,
+            "**/.mypy_cache": true
+        },
+        "search.exclude": {
+            "**/__pycache__": true,
+            "**/*.pyc": true,
+            "**/venv": true,
+            "**/.venv": true,
+            "**/node_modules": true
+        },
+        "emmet.includeLanguages": {
+            "jinja": "html",
+            "jinja-html": "html"
+        },
+        "[python]": {
+            "editor.defaultFormatter": "ms-python.autopep8",
+            "editor.formatOnSave": true,
+            "editor.tabSize": 4
+        },
+        "[html]": {
+            "editor.defaultFormatter": "vscode.html-language-features",
+            "editor.formatOnSave": true
+        },
+        "[jinja]": {
+            "editor.formatOnSave": false
+        }
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-python.python",
+            "ms-python.vscode-pylance",
+            "ms-python.autopep8",
+            "wholroyd.jinja",
+            "ecmel.vscode-html-css",
+            "formulahendry.auto-close-tag",
+            "formulahendry.auto-rename-tag",
+            "christian-kohler.path-intellisense",
+            "eamodio.gitlens",
+            "aaron-bond.better-comments",
+            "ms-python.flake8",
+            "visualstudioexptteam.vscodeintellicode"
+        ]
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

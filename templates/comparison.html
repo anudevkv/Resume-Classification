@@ -1,0 +1,22 @@
+<!-- templates/comparison.html (updated) -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Model Comparison</h1>
+<h2>Best Model: <span class="best-model">{{ best_model }}</span> (Highest Accuracy: 1.00)</h2>
+<table>
+    <tr>
+        <th>Model</th>
+        <th>Accuracy</th>
+        <th>Pros</th>
+        <th>Cons</th>
+    </tr>
+    {% for model, info in data.items() %}
+    <tr>
+        <td>{{ model }}</td>
+        <td>{{ info.accuracy }}</td>
+        <td>{{ info.pros }}</td>
+        <td>{{ info.cons }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

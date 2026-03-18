@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Bulk Upload - ResumeIQ</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700&display=swap" rel="stylesheet">
+
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="static/assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="starter-page-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="/home" class="logo d-flex align-items-center me-auto">
+        <h1 class="sitename">ResumeIQ</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/home#hero">Home</a></li>
+          <li><a href="/home#about">About</a></li>
+          <li><a href="/home#services">Models Used</a></li>
+          <li><a href="/bulk-upload" class="active"><i class="bi bi-upload"></i> Bulk Upload</a></li>
+          <li><a href="/home#chatbot"><i class="bi bi-robot"></i> AI Assistant</a></li>
+          <li><a href="/prediction">Prediction</a></li>
+          <li><a href="/analytics">Analytics</a></li>
+          <li><a href="/history"><i class="bi bi-clock-history"></i> History</a></li>
+          <li><a href="/profile"><i class="bi bi-person-circle"></i> Profile</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="/logout">Log Out</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="page-title" data-aos="fade">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0"><i class="bi bi-upload"></i> Bulk Resume Upload</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="/home">Home</a></li>
+            <li class="current">Bulk Upload</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <section id="bulk-upload-section" class="section">
+      <div class="container" data-aos="fade-up">
+        
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            
+            <!-- Instructions Card -->
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> How It Works</h5>
+              </div>
+              <div class="card-body">
+                <ol class="mb-0">
+                  <li><strong>Prepare Your Files:</strong> Place all resume PDFs in a folder</li>
+                  <li><strong>Create ZIP:</strong> Compress the folder into a ZIP file</li>
+                  <li><strong>Upload:</strong> Click below to upload your ZIP file</li>
+                  <li><strong>Wait:</strong> System will process all resumes automatically</li>
+                  <li><strong>View Results:</strong> See analysis for all resumes in one page</li>
+                </ol>
+                <hr>
+                <p class="mb-0">
+                  <i class="bi bi-check-circle text-success"></i> <strong>Supported:</strong> PDF files only<br>
+                  <i class="bi bi-check-circle text-success"></i> <strong>Max Size:</strong> Up to 100 resumes per ZIP<br>
+                  <i class="bi bi-check-circle text-success"></i> <strong>Auto-Save:</strong> All results saved to your history
+                </p>
+              </div>
+            </div>
+
+            <!-- Upload Card -->
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-zip"></i> Upload ZIP File</h5>
+              </div>
+              <div class="card-body">
+                <form id="bulkUploadForm">
+                  <div class="mb-3">
+                    <label for="zipFile" class="form-label">Select ZIP File containing PDF resumes</label>
+                    <input type="file" class="form-control form-control-lg" id="zipFile" name="zipfile" accept=".zip" required>
+                    <div class="form-text">Only .zip files are accepted. PDFs inside will be processed.</div>
+                  </div>
+                  
+                  <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg" id="uploadButton">
+                      <i class="bi bi-upload"></i> Upload & Process All Resumes
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Progress Card (Hidden Initially) -->
+            <div class="card shadow-sm mb-4" id="progressCard" style="display: none;">
+              <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="bi bi-hourglass-split"></i> Processing...</h5>
+              </div>
+              <div class="card-body text-center">
+                <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5>Analyzing Resumes...</h5>
+                <p class="text-muted mb-0" id="progressText">Please wait while we process your files</p>
+              </div>
+            </div>
+
+            <!-- Results Summary (Hidden Initially) -->
+            <div class="card shadow-sm mb-4" id="resultsCard" style="display: none;">
+              <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-check-circle"></i> Processing Complete!</h5>
+              </div>
+              <div class="card-body">
+                <div class="row text-center mb-3">
+                  <div class="col-md-4">
+                    <h2 class="text-success" id="processedCount">0</h2>
+                    <p class="text-muted">Processed</p>
+                  </div>
+                  <div class="col-md-4">
+                    <h2 class="text-primary" id="totalCount">0</h2>
+                    <p class="text-muted">Total Files</p>
+                  </div>
+                  <div class="col-md-4">
+                    <h2 class="text-danger" id="errorCount">0</h2>
+                    <p class="text-muted">Errors</p>
+                  </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                  <button class="btn btn-success btn-lg" id="viewResultsBtn">
+                    <i class="bi bi-eye"></i> View Detailed Results
+                  </button>
+                  <button class="btn btn-outline-primary" id="uploadAnotherBtn">
+                    <i class="bi bi-arrow-clockwise"></i> Upload Another Batch
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Results Table (Hidden Initially) -->
+            <div class="card shadow-sm mb-4" id="resultsTableCard" style="display: none;">
+              <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-table"></i> Analysis Results</h5>
+                <button class="btn btn-sm btn-light" id="exportExcelBtn">
+                  <i class="bi bi-file-earmark-excel"></i> Export to Excel
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-striped table-hover" id="resultsTable">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Filename</th>
+                        <th>Category</th>
+                        <th>ATS Score</th>
+                        <th>Skills Found</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Errors Card (Hidden Initially) -->
+            <div class="card shadow-sm mb-4" id="errorsCard" style="display: none;">
+              <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Processing Errors</h5>
+              </div>
+              <div class="card-body">
+                <div class="alert alert-warning">
+                  <strong>Note:</strong> The following files could not be processed:
+                </div>
+                <ul id="errorsList" class="list-group">
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">ResumeIQ</strong> <span>All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="static/assets/vendor/aos/aos.js"></script>
+  <script src="static/assets/js/main.js"></script>
+
+  <!-- Bulk Upload JavaScript -->
+  <script>
+    let resultsData = null;
+
+    document.getElementById('bulkUploadForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const fileInput = document.getElementById('zipFile');
+      const file = fileInput.files[0];
+      
+      if (!file) {
+        alert('Please select a ZIP file');
+        return;
+      }
+      
+      // Show progress
+      document.getElementById('progressCard').style.display = 'block';
+      document.getElementById('resultsCard').style.display = 'none';
+      document.getElementById('resultsTableCard').style.display = 'none';
+      document.getElementById('errorsCard').style.display = 'none';
+      
+      // Disable button
+      const uploadBtn = document.getElementById('uploadButton');
+      uploadBtn.disabled = true;
+      uploadBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+      
+      // Create FormData
+      const formData = new FormData();
+      formData.append('zipfile', file);
+      
+      try {
+        const response = await fetch('/bulk-upload/process', {
+          method: 'POST',
+          body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          resultsData = data;
+          
+          // Hide progress
+          document.getElementById('progressCard').style.display = 'none';
+          
+          // Show summary
+          document.getElementById('resultsCard').style.display = 'block';
+          document.getElementById('processedCount').textContent = data.processed;
+          document.getElementById('totalCount').textContent = data.total_files;
+          document.getElementById('errorCount').textContent = data.errors.length;
+          
+          // Success message
+          alert(`Successfully processed ${data.processed} out of ${data.total_files} resumes!`);
+        } else {
+          alert('Error: ' + data.error);
+          document.getElementById('progressCard').style.display = 'none';
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred while processing files');
+        document.getElementById('progressCard').style.display = 'none';
+      } finally {
+        // Re-enable button
+        uploadBtn.disabled = false;
+        uploadBtn.innerHTML = '<i class="bi bi-upload"></i> Upload & Process All Resumes';
+      }
+    });
+    
+    // View Results Button
+    document.getElementById('viewResultsBtn').addEventListener('click', function() {
+      if (!resultsData) return;
+      
+      // Show results table
+      document.getElementById('resultsTableCard').style.display = 'block';
+      
+      // Populate table
+      const tbody = document.getElementById('resultsTableBody');
+      tbody.innerHTML = '';
+      
+      resultsData.results.forEach((result, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td><i class="bi bi-file-pdf text-danger"></i> ${result.filename}</td>
+          <td><span class="badge bg-primary">${result.category}</span></td>
+          <td><span class="badge bg-success">${result.ats_score}%</span></td>
+          <td><span class="badge bg-info">${result.skills_count}</span></td>
+          <td><i class="bi bi-check-circle text-success"></i> Success</td>
+        `;
+        tbody.appendChild(row);
+      });
+      
+      // Show errors if any
+      if (resultsData.errors.length > 0) {
+        document.getElementById('errorsCard').style.display = 'block';
+        const errorsList = document.getElementById('errorsList');
+        errorsList.innerHTML = '';
+        
+        resultsData.errors.forEach(error => {
+          const li = document.createElement('li');
+          li.className = 'list-group-item list-group-item-danger';
+          li.innerHTML = `<strong>${error.filename}:</strong> ${error.error}`;
+          errorsList.appendChild(li);
+        });
+      }
+      
+      // Scroll to results
+      document.getElementById('resultsTableCard').scrollIntoView({ behavior: 'smooth' });
+    });
+    
+    // Upload Another Button
+    document.getElementById('uploadAnotherBtn').addEventListener('click', function() {
+      location.reload();
+    });
+    
+    // Export to Excel (Simple CSV export)
+    document.getElementById('exportExcelBtn').addEventListener('click', function() {
+      if (!resultsData) return;
+      
+      let csv = 'Filename,Category,ATS Score,Skills Count\n';
+      
+      resultsData.results.forEach(result => {
+        csv += `"${result.filename}","${result.category}",${result.ats_score},${result.skills_count}\n`;
+      });
+      
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bulk_resume_analysis_' + new Date().getTime() + '.csv';
+      a.click();
+    });
+  </script>
+
+</body>
+
+</html>
+
+
+
+
